@@ -1,4 +1,189 @@
-/* ---------- Navegação SPA e Controle de Telas ---------- */
+/* ==========================================================
+   1. ESTILOS ORIGINAIS (PROJETO 1)
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 50px;
+  background-color: #f0f4f9;
+  color: #1f1f1f;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+/* ---------- Cartão branco ---------- */
+.cartao {
+  display: flex;                 /* duas colunas lado a lado */
+  justify-content: space-between;
+  width: 900px;
+  max-width: calc(100% - 48px);
+  margin: 0 auto;
+  padding: 36px 36px 36px 36px;
+  background-color: #ffffff;
+  border-radius: 28px;
+}
+
+.coluna-esquerda {
+  width: 45%;
+}
+
+.coluna-direita {
+  width: 50%;
+  padding-top: 76px;
+}
+
+/* ---------- Coluna esquerda ---------- */
+.logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 36px;
+  font-weight: 400;
+  color: #1f1f1f;
+}
+
+.link-gmail {
+  color: #1f1f1f;
+  font-size: 16px;
+  display: inline-block;
+  padding: 12px 0;
+}
+
+/* ---------- Coluna direita (formulário) ---------- */
+.campo {
+  display: block;
+  width: 100%;
+  height: 56px;
+  padding: 0 15px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  font-size: 16px;
+  color: #1f1f1f;
+}
+
+.campo:hover {
+  border: 1px solid #1f1f1f;
+}
+
+.campo:focus {
+  border: 2px solid #0b57d0;
+  padding: 0 14px;
+  outline: none;
+}
+
+.link {
+  color: #0b57d0;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus {
+  background-color: #e8f0fe;
+}
+
+.esqueceu {
+  margin: 0 0 36px 0;
+}
+
+.esqueceu .link {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+.aviso {
+  margin: 0 0 24px 0;
+  color: #444746;
+}
+
+.aviso .link {
+  display: inline-block;
+  padding: 8px 0;
+}
+
+/* ---------- Botões ---------- */
+.acoes {
+  display: flex;
+  justify-content: flex-end;     /* alinha à direita */
+  align-items: center;           /* alinha na vertical */
+}
+
+.criar-conta {
+  display: inline-block;
+  padding: 14px 24px;
+  margin-right: 8px;
+  border-radius: 20px;
+}
+
+.botao {
+  height: 40px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 20px;
+  background-color: #0b57d0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.botao:hover,
+.botao:focus {
+  background-color: #0a4cb8;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 900px;
+  max-width: calc(100% - 48px);
+  margin: 24px auto 0 auto;
+  padding: 0;
+}
+
+.idioma select {
+  height: 48px;
+  padding: 0 8px;
+  border: none;
+  background-color: transparent;
+  color: #1f1f1f;
+  font-size: 12px;
+}
+
+.links-rodape a {
+  display: inline-block;
+  padding: 16px 12px;
+  color: #1f1f1f;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.links-rodape a:hover,
+.links-rodape a:focus {
+  background-color: #e1e8f0;
+}
+
+/* ---------- Texto só para leitores de tela (acessibilidade) ---------- */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ==========================================================
+   2. ESTILOS NOVOS DA SPA E API (PROJETO 2)
+   ========================================================== */
 .nav-spa {
   display: flex;
   justify-content: center;
@@ -70,7 +255,6 @@
 
 .form-busca-linha .botao {
   height: 56px;
-  cursor: pointer;
 }
 
 .status-texto {
@@ -155,16 +339,94 @@
   background-color: #fce8e6;
 }
 
+/* ==========================================================
+   3. LAYOUT PARA SMARTPHONES (DESIGN RESPONSIVO)
+   ========================================================== */
 @media screen and (max-width: 600px) {
+
+  body {
+    padding: 16px 12px;
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
   .nav-spa {
     width: 100%;
     flex-wrap: wrap;
   }
+
+  .cartao {
+    display: block;              
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    background-color: transparent;
+  }
+
+  .coluna-esquerda,
+  .coluna-direita {
+    width: 100%;
+  }
+
+  .coluna-direita {
+    padding-top: 16px;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+  }
+
+  .esqueceu {
+    margin-bottom: 24px;
+  }
+
+  .aviso {
+    margin-bottom: 32px;
+  }
+
+  .acoes {
+    display: flex;
+    justify-content: space-between; /* Empurra um botão para cada ponta */
+    align-items: center;
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  .criar-conta {
+    margin-right: 0;
+    padding: 10px 0; 
+  }
+
   .form-busca-linha {
     flex-direction: column;
   }
+
   .form-busca-linha .botao {
     width: 100%;
     height: 44px;
   }
+
+  .rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto; 
+    padding: 20px 0 20px 0;
+  }
+
+  .idioma select {
+    font-size: 11px;
+    padding: 0;
+  }
+
+  .links-rodape a {
+    padding: 1px;
+    font-size: 11px;
+  }
 }
+```[cite: 4]
