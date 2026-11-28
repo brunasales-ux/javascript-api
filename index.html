@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Página de login: informe seu e-mail ou telefone para acessar sua conta e ir para o Gmail.">
+  <meta name="robots" content="index,follow">
+  <title>Faça login - Contas</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navegação SPA discreta acima do cartão -->
+  <nav class="nav-spa" aria-label="Navegação da aplicação">
+    <button type="button" class="tab-btn ativo" data-alvo="tela-login">Login</button>
+    <button type="button" class="tab-btn" data-alvo="tela-busca">Artigos Recomendados</button>
+    <button type="button" class="tab-btn" data-alvo="tela-favoritos">Meus Favoritos (<span id="contador-fav">0</span>)</button>
+  </nav>
+
+  <!-- TELA 1: LOGIN ORIGINAL -->
+  <main id="tela-login" class="cartao tela-spa">
+    <section class="coluna-esquerda">
+      <img class="logo" src="logo.svg" alt="Logotipo do Google" width="48" height="48">
+      <h1>Faça login</h1>
+      <p class="link-gmail">Ir para o Gmail</p>
+    </section>
+
+    <section class="coluna-direita">
+      <form id="form-login" action="#" method="post" novalidate>
+        <label class="oculto" for="email">E-mail ou telefone</label>
+        <input class="campo" type="text" id="email" name="email" placeholder="E-mail ou telefone" autocomplete="username">
+        <p id="erro-login" class="msg-erro" role="alert"></p>
+
+        <p class="esqueceu">
+          <a class="link" href="#" id="link-ajuda-login">Precisa de ajuda? Pesquise artigos</a>
+        </p>
+
+        <p class="aviso">
+          Não está no seu computador? Use uma janela privada para fazer login.
+          <a class="link" href="https://support.google.com/chrome/answer/6130773?hl=pt-BR">Saiba como usar o modo visitante.</a>
+        </p>
+
+        <div class="acoes">
+          <a class="link criar-conta" href="https://accounts.google.com/signup">Criar conta</a>
+          <button class="botao" type="submit">Avançar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- TELA 2: BUSCA DE ARTIGOS (SPACEFLIGHT NEWS API) -->
+  <section id="tela-busca" class="cartao cartao-bloco tela-spa oculto-spa">
+    <div class="cabecalho-secao">
+      <img class="logo" src="logo.svg" alt="Logotipo do Google" width="40" height="40">
+      <h2>Artigos Recomendados e Novidades</h2>
+      <p class="subtitulo">Pesquise tópicos (ex: nasa, mars, rocket, spacex) para ler e salvar artigos.</p>
+    </div>
+
+    <form id="form-busca" class="form-busca-linha" novalidate>
+      <div class="grupo-input-busca">
+        <label class="oculto" for="termo-busca">Buscar artigos</label>
+        <input class="campo" type="text" id="termo-busca" placeholder="Digite pelo menos 3 caracteres...">
+        <p id="erro-busca" class="msg-erro" role="alert"></p>
+      </div>
+      <button class="botao" type="submit">Pesquisar</button>
+    </form>
+
+    <div id="status-busca" class="status-texto"></div>
+    <div id="lista-resultados" class="grade-artigos"></div>
+  </section>
+
+  <!-- TELA 3: LISTA DE FAVORITOS (LOCALSTORAGE) -->
+  <section id="tela-favoritos" class="cartao cartao-bloco tela-spa oculto-spa">
+    <div class="cabecalho-secao">
+      <img class="logo" src="logo.svg" alt="Logotipo do Google" width="40" height="40">
+      <h2>Meus Artigos Favoritos</h2>
+      <p class="subtitulo">Itens salvos localmente no seu navegador.</p>
+    </div>
+
+    <div id="lista-favoritos" class="grade-artigos"></div>
+  </section>
+
+  <footer class="rodape">
+    <div class="idioma">
+      <label class="oculto" for="idioma">Idioma</label>
+      <select id="idioma" name="idioma">
+        <option value="pt-BR" selected>Português (Brasil)</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+
+    <nav class="links-rodape" aria-label="Links do rodapé">
+      <a href="#" id="rodape-ajuda">Ajuda (Artigos)</a>
+      <a href="https://policies.google.com/privacy?hl=pt-BR">Privacidade</a>
+      <a href="https://policies.google.com/terms?hl=pt-BR">Termos</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
