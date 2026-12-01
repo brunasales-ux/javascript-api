@@ -1,89 +1,131 @@
 <!DOCTYPE html>
+<!-- Define o idioma da página como português do Brasil -->
 <html lang="pt-BR">
 <head>
+  <!-- Define a codificação de caracteres (acentos) -->
   <meta charset="UTF-8">
+  <!-- Faz a página se ajustar ao tamanho da tela do celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Descrição da página para os mecanismos de busca (SEO) -->
   <meta name="description" content="Página de login: informe seu e-mail ou telefone para acessar sua conta e ir para o Gmail.">
+  <!-- Permite que os robôs de busca indexem a página e sigam os links -->
   <meta name="robots" content="index,follow">
+  <!-- Título que aparece na aba do navegador -->
   <title>Faça login - Contas</title>
+  <!-- Ícone da aba do navegador -->
   <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <!-- Liga o arquivo de estilos CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navegação SPA discreta acima do cartão -->
+  <!-- MENU: botões para trocar de tela (SPA) -->
   <nav class="nav-spa" aria-label="Navegação da aplicação">
-    <button type="button" class="tab-btn ativo" data-alvo="tela-login">Login</button>
-    <button type="button" class="tab-btn" data-alvo="tela-busca">Artigos Recomendados</button>
-    <button type="button" class="tab-btn" data-alvo="tela-favoritos">Meus Favoritos (<span id="contador-fav">0</span>)</button>
+    <!-- Botão da tela de login (começa ativo) -->
+    <button type="button" id="btn-login" class="tab-btn ativo">Login</button>
+    <!-- Botão da tela de busca de artigos -->
+    <button type="button" id="btn-busca" class="tab-btn">Artigos Recomendados</button>
+    <!-- Botão da tela de favoritos, com o contador dentro do span -->
+    <button type="button" id="btn-favoritos" class="tab-btn">Meus Favoritos (<span id="contador-fav">0</span>)</button>
   </nav>
 
-  <!-- TELA 1: LOGIN ORIGINAL -->
-  <main id="tela-login" class="cartao tela-spa">
+  <!-- TELA 1: LOGIN (vinda do Projeto 1) -->
+  <main id="tela-login" class="cartao">
+    <!-- Coluna da esquerda: logo e título -->
     <section class="coluna-esquerda">
+      <!-- Logo do Google -->
       <img class="logo" src="logo.svg" alt="Logotipo do Google" width="48" height="48">
+      <!-- Título principal da tela de login -->
       <h1>Faça login</h1>
+      <!-- Texto abaixo do título -->
       <p class="link-gmail">Ir para o Gmail</p>
     </section>
 
+    <!-- Coluna da direita: formulário -->
     <section class="coluna-direita">
+      <!-- Formulário de login (novalidate: a validação é feita pelo JavaScript) -->
       <form id="form-login" action="#" method="post" novalidate>
+        <!-- Rótulo do campo, escondido da tela mas lido por leitores de tela -->
         <label class="oculto" for="email">E-mail ou telefone</label>
-        <input class="campo" type="text" id="email" name="email" placeholder="E-mail ou telefone" autocomplete="username">
+        <!-- Campo onde o usuário digita o e-mail ou telefone -->
+        <input class="campo" type="text" id="email" name="email" placeholder="E-mail ou telefone">
+        <!-- Local onde aparece a mensagem de erro do login -->
         <p id="erro-login" class="msg-erro" role="alert"></p>
 
+        <!-- Link que leva para a tela de busca -->
         <p class="esqueceu">
           <a class="link" href="#" id="link-ajuda-login">Precisa de ajuda? Pesquise artigos</a>
         </p>
 
+        <!-- Aviso sobre janela privada -->
         <p class="aviso">
           Não está no seu computador? Use uma janela privada para fazer login.
           <a class="link" href="https://support.google.com/chrome/answer/6130773?hl=pt-BR">Saiba como usar o modo visitante.</a>
         </p>
 
+        <!-- Área dos botões do formulário -->
         <div class="acoes">
+          <!-- Link para criar conta -->
           <a class="link criar-conta" href="https://accounts.google.com/signup">Criar conta</a>
+          <!-- Botão que envia o formulário -->
           <button class="botao" type="submit">Avançar</button>
         </div>
       </form>
     </section>
   </main>
 
-  <!-- TELA 2: BUSCA DE ARTIGOS (SPACEFLIGHT NEWS API) -->
-  <section id="tela-busca" class="cartao cartao-bloco tela-spa oculto-spa">
+  <!-- TELA 2: BUSCA DE ARTIGOS (começa escondida) -->
+  <section id="tela-busca" class="cartao cartao-bloco escondido">
+    <!-- Cabeçalho da tela de busca -->
     <div class="cabecalho-secao">
-      <img class="logo" src="logo.svg" alt="Logotipo do Google" width="40" height="40">
-      <h2>Artigos Recomendados e Novidades</h2>
+      <!-- Título da tela -->
+      <h1>Artigos Recomendados e Novidades</h1>
+      <!-- Explicação para o usuário -->
       <p class="subtitulo">Pesquise tópicos (ex: nasa, mars, rocket, spacex) para ler e salvar artigos.</p>
     </div>
 
+    <!-- Formulário de busca -->
     <form id="form-busca" class="form-busca-linha" novalidate>
+      <!-- Grupo com o campo e a mensagem de erro -->
       <div class="grupo-input-busca">
+        <!-- Rótulo escondido para leitores de tela -->
         <label class="oculto" for="termo-busca">Buscar artigos</label>
+        <!-- Campo onde o usuário digita o termo da busca -->
         <input class="campo" type="text" id="termo-busca" placeholder="Digite pelo menos 3 caracteres...">
+        <!-- Local onde aparece a mensagem de erro da busca -->
         <p id="erro-busca" class="msg-erro" role="alert"></p>
       </div>
+      <!-- Botão de pesquisar -->
       <button class="botao" type="submit">Pesquisar</button>
     </form>
 
+    <!-- Mensagem de status (carregando, quantidade encontrada, erro) -->
     <div id="status-busca" class="status-texto"></div>
+    <!-- Aqui o JavaScript coloca os cards dos artigos encontrados -->
     <div id="lista-resultados" class="grade-artigos"></div>
   </section>
 
-  <!-- TELA 3: LISTA DE FAVORITOS (LOCALSTORAGE) -->
-  <section id="tela-favoritos" class="cartao cartao-bloco tela-spa oculto-spa">
+  <!-- TELA 3: FAVORITOS (começa escondida) -->
+  <section id="tela-favoritos" class="cartao cartao-bloco escondido">
+    <!-- Cabeçalho da tela de favoritos -->
     <div class="cabecalho-secao">
-      <img class="logo" src="logo.svg" alt="Logotipo do Google" width="40" height="40">
-      <h2>Meus Artigos Favoritos</h2>
+      <!-- Título da tela -->
+      <h1>Meus Artigos Favoritos</h1>
+      <!-- Explicação para o usuário -->
       <p class="subtitulo">Itens salvos localmente no seu navegador.</p>
     </div>
 
+    <!-- Aqui o JavaScript coloca os cards dos favoritos -->
     <div id="lista-favoritos" class="grade-artigos"></div>
   </section>
 
+  <!-- RODAPÉ -->
   <footer class="rodape">
+    <!-- Seletor de idioma -->
     <div class="idioma">
+      <!-- Rótulo escondido para leitores de tela -->
       <label class="oculto" for="idioma">Idioma</label>
+      <!-- Lista de idiomas -->
       <select id="idioma" name="idioma">
         <option value="pt-BR" selected>Português (Brasil)</option>
         <option value="en">English</option>
@@ -91,13 +133,16 @@
       </select>
     </div>
 
+    <!-- Links do rodapé -->
     <nav class="links-rodape" aria-label="Links do rodapé">
+      <!-- Link que leva para a tela de busca -->
       <a href="#" id="rodape-ajuda">Ajuda (Artigos)</a>
       <a href="https://policies.google.com/privacy?hl=pt-BR">Privacidade</a>
       <a href="https://policies.google.com/terms?hl=pt-BR">Termos</a>
     </nav>
   </footer>
 
+  <!-- Liga o arquivo JavaScript (fica no fim para o HTML já estar carregado) -->
   <script src="javascript.js"></script>
 </body>
 </html>

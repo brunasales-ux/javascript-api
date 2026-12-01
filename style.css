@@ -1,165 +1,229 @@
 /* ==========================================================
-   1. ESTILOS ORIGINAIS (PROJETO 1)
+   1. ESTILOS GERAIS (PROJETO 1)
    ========================================================== */
+
+/* Faz width e height já contarem o padding e a borda */
 * {
   box-sizing: border-box;
 }
 
+/* Estilo do corpo da página */
 body {
+  /* Tira a margem padrão do navegador */
   margin: 0;
+  /* Espaço interno em volta do conteúdo */
   padding: 50px;
+  /* Cor de fundo cinza azulado */
   background-color: #f0f4f9;
+  /* Cor padrão do texto */
   color: #1f1f1f;
+  /* Fonte do texto */
   font-family: Arial, Helvetica, sans-serif;
+  /* Tamanho padrão do texto */
   font-size: 14px;
 }
 
 /* ---------- Cartão branco ---------- */
+
+/* Cartão branco que guarda cada tela */
 .cartao {
-  display: flex;                 /* duas colunas lado a lado */
+  /* Coloca as colunas lado a lado */
+  display: flex;
+  /* Afasta as colunas para as pontas */
   justify-content: space-between;
+  /* Largura do cartão */
   width: 900px;
+  /* Nunca passa da largura da tela */
   max-width: calc(100% - 48px);
+  /* Centraliza o cartão na horizontal */
   margin: 0 auto;
-  padding: 36px 36px 36px 36px;
+  /* Espaço interno do cartão */
+  padding: 36px;
+  /* Fundo branco */
   background-color: #ffffff;
+  /* Cantos arredondados */
   border-radius: 28px;
 }
 
+/* Coluna da esquerda do login */
 .coluna-esquerda {
   width: 45%;
 }
 
+/* Coluna da direita do login (formulário) */
 .coluna-direita {
   width: 50%;
+  /* Empurra o formulário para baixo */
   padding-top: 76px;
 }
 
 /* ---------- Coluna esquerda ---------- */
+
+/* Logo do Google */
 .logo {
+  /* Faz a imagem ocupar uma linha inteira */
   display: block;
   width: 40px;
   height: 40px;
+  /* Espaço embaixo do logo */
   margin-bottom: 16px;
 }
 
+/* Título principal */
 h1 {
   margin: 0 0 8px 0;
   font-size: 36px;
+  /* Letra com peso normal (não negrito) */
   font-weight: 400;
-  color: #1f1f1f;
 }
 
+/* Texto "Ir para o Gmail" */
 .link-gmail {
-  color: #1f1f1f;
   font-size: 16px;
+  /* Permite usar padding em cima e embaixo */
   display: inline-block;
   padding: 12px 0;
 }
 
 /* ---------- Coluna direita (formulário) ---------- */
+
+/* Campos de texto (inputs) */
 .campo {
   display: block;
+  /* Ocupa toda a largura disponível */
   width: 100%;
   height: 56px;
+  /* Espaço interno nas laterais */
   padding: 0 15px;
+  /* Borda cinza */
   border: 1px solid #747775;
   border-radius: 4px;
   font-size: 16px;
   color: #1f1f1f;
 }
 
+/* Campo quando o mouse passa por cima */
 .campo:hover {
   border: 1px solid #1f1f1f;
 }
 
+/* Campo quando está selecionado (foco) */
 .campo:focus {
+  /* Borda azul mais grossa */
   border: 2px solid #0b57d0;
+  /* Diminui 1px do padding para o texto não se mexer */
   padding: 0 14px;
+  /* Tira o contorno padrão do navegador */
   outline: none;
 }
 
+/* Campo com erro: borda vermelha (vem depois do hover e do focus para vencer) */
+.campo.campo-invalido {
+  border: 2px solid #b3261e;
+}
+
+/* Links azuis */
 .link {
   color: #0b57d0;
   font-weight: bold;
+  /* Tira o sublinhado */
   text-decoration: none;
 }
 
+/* Link com mouse em cima ou selecionado pelo teclado */
 .link:hover,
 .link:focus {
   background-color: #e8f0fe;
 }
 
+/* Parágrafo do link de ajuda */
 .esqueceu {
   margin: 0 0 36px 0;
 }
 
+/* Link de ajuda */
 .esqueceu .link {
   display: inline-block;
   padding: 12px 0;
 }
 
+/* Aviso sobre janela privada */
 .aviso {
   margin: 0 0 24px 0;
   color: #444746;
 }
 
+/* Link dentro do aviso */
 .aviso .link {
   display: inline-block;
   padding: 8px 0;
 }
 
 /* ---------- Botões ---------- */
+
+/* Área dos botões "Criar conta" e "Avançar" */
 .acoes {
   display: flex;
-  justify-content: flex-end;     /* alinha à direita */
-  align-items: center;           /* alinha na vertical */
+  /* Alinha os botões à direita */
+  justify-content: flex-end;
+  /* Alinha os botões na vertical */
+  align-items: center;
 }
 
+/* Link "Criar conta" */
 .criar-conta {
   display: inline-block;
   padding: 14px 24px;
+  /* Espaço entre ele e o botão Avançar */
   margin-right: 8px;
   border-radius: 20px;
 }
 
+/* Botão azul principal */
 .botao {
   height: 40px;
   padding: 0 24px;
+  /* Sem borda */
   border: none;
   border-radius: 20px;
   background-color: #0b57d0;
   color: #ffffff;
   font-size: 14px;
   font-weight: bold;
+  /* Mostra a mãozinha ao passar o mouse */
   cursor: pointer;
 }
 
+/* Botão com mouse em cima ou selecionado: azul mais escuro */
 .botao:hover,
 .botao:focus {
   background-color: #0a4cb8;
 }
 
 /* ---------- Rodapé ---------- */
+
+/* Rodapé da página */
 .rodape {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 900px;
   max-width: calc(100% - 48px);
+  /* Espaço em cima e centralizado na horizontal */
   margin: 24px auto 0 auto;
-  padding: 0;
 }
 
+/* Lista de idiomas */
 .idioma select {
   height: 48px;
   padding: 0 8px;
   border: none;
+  /* Fundo transparente */
   background-color: transparent;
-  color: #1f1f1f;
   font-size: 12px;
 }
 
+/* Links do rodapé */
 .links-rodape a {
   display: inline-block;
   padding: 16px 12px;
@@ -168,12 +232,15 @@ h1 {
   text-decoration: none;
 }
 
+/* Links do rodapé com mouse em cima ou selecionados */
 .links-rodape a:hover,
 .links-rodape a:focus {
   background-color: #e1e8f0;
 }
 
-/* ---------- Texto só para leitores de tela (acessibilidade) ---------- */
+/* ---------- Texto só para leitores de tela ---------- */
+
+/* Esconde o texto da tela, mas os leitores de tela ainda leem */
 .oculto {
   position: absolute;
   width: 1px;
@@ -182,17 +249,23 @@ h1 {
 }
 
 /* ==========================================================
-   2. ESTILOS NOVOS DA SPA E API (PROJETO 2)
+   2. ESTILOS DA SPA E DA API (PROJETO 2)
    ========================================================== */
+
+/* Menu com os botões de trocar de tela */
 .nav-spa {
   display: flex;
+  /* Centraliza os botões */
   justify-content: center;
+  /* Espaço entre os botões */
   gap: 8px;
   width: 900px;
   max-width: calc(100% - 48px);
+  /* Espaço embaixo e centralizado na horizontal */
   margin: 0 auto 16px auto;
 }
 
+/* Botões do menu */
 .tab-btn {
   padding: 10px 18px;
   border: 1px solid #747775;
@@ -204,95 +277,105 @@ h1 {
   cursor: pointer;
 }
 
+/* Botão do menu que está ativo (tela atual) */
 .tab-btn.ativo {
   background-color: #0b57d0;
   border-color: #0b57d0;
   color: #ffffff;
 }
 
-.oculto-spa {
-  display: none !important;
-}
-
+/* Telas de busca e favoritos: trocam o flex por block (uma coluna só) */
 .cartao-bloco {
-  display: block; /* Sobrescreve o flex de 2 colunas nas telas internas */
+  display: block;
 }
 
-/* ---------- Mensagens de Validação ---------- */
+/* ---------- Mensagens de validação ---------- */
+
+/* Mensagem de erro em vermelho */
 .msg-erro {
   margin: 6px 0 0 0;
   color: #b3261e;
   font-size: 12px;
+  /* Reserva espaço para o layout não pular quando o erro aparece */
   min-height: 16px;
 }
 
-.campo-invalido {
-  border: 2px solid #b3261e !important;
-}
+/* ---------- Busca e cards ---------- */
 
-/* ---------- Área de Busca e Cards de Artigos ---------- */
-.cabecalho-secao h2 {
-  margin: 0 0 8px 0;
+/* Título das telas de busca e favoritos (menor que o do login) */
+.cabecalho-secao h1 {
   font-size: 28px;
-  font-weight: 400;
 }
 
+/* Textos de explicação */
 .subtitulo {
   margin: 0 0 24px 0;
   color: #444746;
 }
 
+/* Linha do formulário de busca: campo e botão lado a lado */
 .form-busca-linha {
   display: flex;
   gap: 12px;
+  /* Alinha pelo topo (a mensagem de erro fica embaixo do campo) */
   align-items: flex-start;
   margin-bottom: 20px;
 }
 
+/* Grupo do campo de busca ocupa o espaço que sobrar */
 .grupo-input-busca {
   flex: 1;
 }
 
+/* Botão de pesquisar com a mesma altura do campo */
 .form-busca-linha .botao {
   height: 56px;
 }
 
+/* Texto de status da busca */
 .status-texto {
   margin-bottom: 16px;
   color: #444746;
   font-weight: bold;
 }
 
+/* Grade que organiza os cards em colunas */
 .grade-artigos {
   display: grid;
+  /* Cria quantas colunas couberem, cada uma com no mínimo 250px */
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  /* Espaço entre os cards */
   gap: 16px;
 }
 
+/* Card de um artigo */
 .card-artigo {
   display: flex;
+  /* Empilha os itens do card um embaixo do outro */
   flex-direction: column;
-  justify-content: space-between;
   padding: 16px;
   border: 1px solid #c4c7c5;
   border-radius: 16px;
   background-color: #f8fafd;
 }
 
+/* Imagem do card */
 .card-artigo img {
   width: 100%;
   height: 130px;
+  /* Corta a imagem para preencher sem esticar */
   object-fit: cover;
   border-radius: 10px;
   margin-bottom: 12px;
 }
 
+/* Título do card */
 .card-artigo h3 {
   margin: 0 0 8px 0;
   font-size: 15px;
-  color: #1f1f1f;
 }
 
+/* Nome do site da notícia */
 .card-artigo .fonte {
   font-size: 12px;
   color: #0b57d0;
@@ -300,6 +383,7 @@ h1 {
   margin-bottom: 8px;
 }
 
+/* Resumo do card */
 .card-artigo p {
   margin: 0 0 14px 0;
   font-size: 13px;
@@ -307,14 +391,17 @@ h1 {
   line-height: 1.4;
 }
 
+/* Área do link e do botão no fim do card */
 .card-acoes {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  /* Empurra a área para o fim do card */
   margin-top: auto;
 }
 
+/* Botão secundário (Favoritar / Remover) */
 .btn-secundario {
   padding: 8px 14px;
   border: 1px solid #0b57d0;
@@ -326,107 +413,112 @@ h1 {
   cursor: pointer;
 }
 
+/* Botão secundário com mouse em cima */
 .btn-secundario:hover {
   background-color: #e8f0fe;
 }
 
-.btn-remover {
+/* Botão de remover: vermelho (vem depois para vencer o azul) */
+.btn-secundario.btn-remover {
   border-color: #b3261e;
   color: #b3261e;
 }
 
-.btn-remover:hover {
+/* Botão de remover com mouse em cima */
+.btn-secundario.btn-remover:hover {
   background-color: #fce8e6;
 }
 
 /* ==========================================================
-   3. LAYOUT PARA SMARTPHONES (DESIGN RESPONSIVO)
+   3. LAYOUT PARA CELULARES (DESIGN RESPONSIVO)
    ========================================================== */
+
+/* Regras que só valem para telas de até 600px de largura */
 @media screen and (max-width: 600px) {
 
+  /* Corpo com menos espaço nas bordas */
   body {
     padding: 16px 12px;
     background-color: #ffffff;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
   }
 
+  /* Menu pode quebrar linha se não couber */
   .nav-spa {
     width: 100%;
     flex-wrap: wrap;
   }
 
+  /* Cartão ocupa a tela toda, sem fundo e sem colunas */
   .cartao {
-    display: block;              
-    flex-direction: column;
+    display: block;
     width: 100%;
     margin: 0;
     padding: 10px;
     background-color: transparent;
   }
 
+  /* Colunas ocupam a largura toda (uma embaixo da outra) */
   .coluna-esquerda,
   .coluna-direita {
     width: 100%;
   }
 
+  /* Menos espaço em cima do formulário */
   .coluna-direita {
     padding-top: 16px;
   }
 
+  /* Título menor no celular */
   h1 {
-    margin-bottom: 8px;
     font-size: 28px;
   }
 
-  .esqueceu {
-    margin-bottom: 24px;
-  }
-
-  .aviso {
-    margin-bottom: 32px;
-  }
-
+  /* Botões do login: um em cada ponta */
   .acoes {
-    display: flex;
-    justify-content: space-between; /* Empurra um botão para cada ponta */
-    align-items: center;
-    width: 100%;
+    justify-content: space-between;
     margin-top: 32px;
   }
 
+  /* "Criar conta" sem espaço extra */
   .criar-conta {
     margin-right: 0;
-    padding: 10px 0; 
+    padding: 10px 0;
   }
 
+  /* Campo de busca e botão ficam um embaixo do outro */
   .form-busca-linha {
     flex-direction: column;
   }
 
+  /* Botão de pesquisar ocupa a largura toda */
   .form-busca-linha .botao {
     width: 100%;
     height: 44px;
   }
 
+  /* Rodapé ocupa a largura toda */
   .rodape {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
     width: 100%;
-    margin-top: auto; 
-    padding: 20px 0 20px 0;
   }
 
+  /* Letras menores no seletor de idioma */
   .idioma select {
     font-size: 11px;
     padding: 0;
   }
 
+  /* Links do rodapé menores */
   .links-rodape a {
     padding: 1px;
     font-size: 11px;
   }
 }
-```[cite: 4]
+
+/* ==========================================================
+   4. CLASSE QUE ESCONDE AS TELAS
+   Fica no FIM do arquivo de propósito: como vem por último,
+   ela vence o display: flex / block das outras regras.
+   ========================================================== */
+.escondido {
+  display: none;
+}

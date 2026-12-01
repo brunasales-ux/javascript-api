@@ -1,211 +1,426 @@
-const STORAGE_KEY = 'gmail_clone_artigos_favoritos';
+// ============================================================
+// 1. VARIÁVEIS (pegando os elementos do HTML)
+// ============================================================
 
-// Elementos de navegação SPA
-const botoesTab = document.querySelectorAll('.tab-btn');
-const telasSpa = document.querySelectorAll('.tela-spa');
+// Nome da chave usada para guardar os favoritos no localStorage
+const CHAVE_FAVORITOS = 'artigos_favoritos';
+
+// Pega as três telas da página
+const telaLogin = document.getElementById('tela-login');
+const telaBusca = document.getElementById('tela-busca');
+const telaFavoritos = document.getElementById('tela-favoritos');
+
+// Pega os três botões do menu
+const btnLogin = document.getElementById('btn-login');
+const btnBusca = document.getElementById('btn-busca');
+const btnFavoritos = document.getElementById('btn-favoritos');
+
+// Guarda as telas e os botões em listas (a mesma posição = mesma tela)
+const telas = [telaLogin, telaBusca, telaFavoritos];
+const botoes = [btnLogin, btnBusca, btnFavoritos];
+
+// Pega o número que mostra quantos favoritos existem
 const contadorFav = document.getElementById('contador-fav');
 
-// Elementos do Login
+// Pega os elementos do formulário de login
 const formLogin = document.getElementById('form-login');
 const inputEmail = document.getElementById('email');
 const erroLogin = document.getElementById('erro-login');
 
-// Elementos da Busca
+// Pega os elementos do formulário de busca
 const formBusca = document.getElementById('form-busca');
 const inputBusca = document.getElementById('termo-busca');
 const erroBusca = document.getElementById('erro-busca');
 const statusBusca = document.getElementById('status-busca');
 const listaResultados = document.getElementById('lista-resultados');
 
-// Elementos dos Favoritos
+// Pega a área onde os favoritos serão mostrados
 const listaFavoritos = document.getElementById('lista-favoritos');
 
-// ---------- 1. CONTROLE DE NAVEGAÇÃO SPA ----------
-function abrirTela(idTela) {
-  telasSpa.forEach(tela => {
-    tela.classList.toggle('oculto-spa', tela.id !== idTela);
-  });
+// ============================================================
+// 2. TROCA DE TELAS (SPA)
+// ============================================================
 
-  botoesTab.forEach(btn => {
-    btn.classList.toggle('ativo', btn.dataset.alvo === idTela);
-  });
+// Função que mostra só a tela escolhida (0 = login, 1 = busca, 2 = favoritos)
+function mostrarTela(indice) {
+  // Passa por todas as telas, uma por uma
+  for (let i = 0; i < telas.length; i++) {
+    // Se for a tela escolhida
+    if (i === indice) {
+      // Mostra a tela tirando a classe que esconde
+      telas[i].classList.remove('escondido');
+      // Deixa o botão correspondente com a aparência de ativo
+      botoes[i].classList.add('ativo');
+    } else {
+      // Esconde as outras telas adicionando a classe que esconde
+      telas[i].classList.add('escondido');
+      // Tira a aparência de ativo dos outros botões
+      botoes[i].classList.remove('ativo');
+    }
+  }
 
-  if (idTela === 'tela-favoritos') {
-    renderizarFavoritos();
+  // Se a tela escolhida for a de favoritos
+  if (indice === 2) {
+    // Atualiza a lista de favoritos na tela
+    mostrarFavoritos();
   }
 }
 
-botoesTab.forEach(btn => {
-  btn.addEventListener('click', () => abrirTela(btn.dataset.alvo));
+// Quando clicar no botão "Login", mostra a tela 0
+btnLogin.addEventListener('click', function () {
+  mostrarTela(0);
 });
 
-// Atalhos nos links de ajuda do login e rodapé
-document.getElementById('link-ajuda-login').addEventListener('click', (e) => {
-  e.preventDefault();
-  abrirTela('tela-busca');
+// Quando clicar no botão "Artigos Recomendados", mostra a tela 1
+btnBusca.addEventListener('click', function () {
+  mostrarTela(1);
 });
 
-document.getElementById('rodape-ajuda').addEventListener('click', (e) => {
-  e.preventDefault();
-  abrirTela('tela-busca');
+// Quando clicar no botão "Meus Favoritos", mostra a tela 2
+btnFavoritos.addEventListener('click', function () {
+  mostrarTela(2);
 });
 
-// ---------- 2. VALIDAÇÃO DO FORMULÁRIO DE LOGIN ----------
-formLogin.addEventListener('submit', (e) => {
-  e.preventDefault();
+// Quando clicar no link de ajuda do login
+document.getElementById('link-ajuda-login').addEventListener('click', function (evento) {
+  // Impede o link de recarregar a página
+  evento.preventDefault();
+  // Mostra a tela de busca
+  mostrarTela(1);
+});
+
+// Quando clicar no link de ajuda do rodapé
+document.getElementById('rodape-ajuda').addEventListener('click', function (evento) {
+  // Impede o link de recarregar a página
+  evento.preventDefault();
+  // Mostra a tela de busca
+  mostrarTela(1);
+});
+
+// ============================================================
+// 3. VALIDAÇÃO DO LOGIN
+// ============================================================
+
+// Quando o formulário de login for enviado
+formLogin.addEventListener('submit', function (evento) {
+  // Impede o formulário de recarregar a página
+  evento.preventDefault();
+
+  // Pega o que foi digitado, sem espaços no começo e no fim
   const valor = inputEmail.value.trim();
 
+  // Se tiver menos de 3 caracteres
   if (valor.length < 3) {
+    // Mostra a mensagem de erro
     erroLogin.textContent = 'Digite um e-mail ou telefone válido (mínimo de 3 caracteres).';
+    // Deixa o campo com a borda vermelha
     inputEmail.classList.add('campo-invalido');
+    // Para a função aqui
     return;
   }
 
+  // Se chegou aqui, está tudo certo: limpa a mensagem de erro
   erroLogin.textContent = '';
+  // Tira a borda vermelha do campo
   inputEmail.classList.remove('campo-invalido');
-  alert(`Conta "${valor}" validada! Redirecionando para a área de artigos recomendados.`);
-  abrirTela('tela-busca');
+  // Vai para a tela de busca
+  mostrarTela(1);
 });
 
-// ---------- 3. BUSCA NA SPACEFLIGHT NEWS API (AJAX / JSON) ----------
-formBusca.addEventListener('submit', async (e) => {
-  e.preventDefault();
+// ============================================================
+// 4. BUSCA NA API (AJAX com fetch)
+// ============================================================
+
+// Quando o formulário de busca for enviado (async porque usa await dentro)
+formBusca.addEventListener('submit', async function (evento) {
+  // Impede o formulário de recarregar a página
+  evento.preventDefault();
+
+  // Pega o termo digitado, sem espaços no começo e no fim
   const termo = inputBusca.value.trim();
 
-  // Validação exigida: não permitir vazio ou menos de 3 caracteres
+  // Se o termo estiver vazio ou tiver menos de 3 caracteres
   if (termo.length < 3) {
-    erroBusca.textContent = 'A busca não pode ser vazia e deve ter pelo menos 3 caracteres.';
+    // Mostra a mensagem de erro
+    erroBusca.textContent = 'A busca deve ter pelo menos 3 caracteres.';
+    // Deixa o campo com a borda vermelha
     inputBusca.classList.add('campo-invalido');
+    // Para a função aqui
     return;
   }
 
+  // Limpa a mensagem de erro
   erroBusca.textContent = '';
+  // Tira a borda vermelha do campo
   inputBusca.classList.remove('campo-invalido');
+  // Avisa o usuário que está carregando
   statusBusca.textContent = 'Carregando artigos...';
+  // Limpa os resultados da busca anterior
   listaResultados.innerHTML = '';
 
+  // Tenta fazer a requisição (se der erro, cai no catch)
   try {
-    const endpoint = `https://api.spaceflightnewsapi.net/v4/articles/?search=${encodeURIComponent(termo)}&limit=9`;
-    const resposta = await fetch(endpoint);
+    // Monta o endereço da API enviando o termo e o limite de 9 resultados
+    const url = 'https://api.spaceflightnewsapi.net/v4/articles/?search=' + termo + '&limit=9';
 
-    if (!resposta.ok) {
-      throw new Error(`Erro HTTP: ${resposta.status}`);
+    // Faz a requisição e espera a resposta chegar
+    const resposta = await fetch(url);
+
+    // Converte a resposta de JSON para objeto JavaScript e espera terminar
+    const dados = await resposta.json();
+
+    // Pega a lista de artigos que veio dentro de "results"
+    const artigos = dados.results;
+
+    // Se a lista veio vazia
+    if (artigos.length === 0) {
+      // Avisa que não encontrou nada
+      statusBusca.textContent = 'Nenhum artigo encontrado. Tente "nasa", "mars" ou "rocket".';
+      // Para a função aqui
+      return;
     }
 
-    const dados = await resposta.json();
-    statusBusca.textContent = `${dados.results.length} artigo(s) encontrado(s) para "${termo}".`;
-    renderizarResultados(dados.results);
+    // Mostra quantos artigos foram encontrados
+    statusBusca.textContent = artigos.length + ' artigo(s) encontrado(s) para "' + termo + '".';
+
+    // Passa por cada artigo da lista
+    for (let i = 0; i < artigos.length; i++) {
+      // Cria o card do artigo (false = não é da lista de favoritos)
+      const card = criarCard(artigos[i], false);
+      // Coloca o card na tela
+      listaResultados.appendChild(card);
+    }
   } catch (erro) {
-    statusBusca.textContent = 'Erro ao buscar dados da API. Verifique sua conexão e tente novamente.';
+    // Se deu erro (ex.: sem internet), avisa o usuário
+    statusBusca.textContent = 'Erro ao buscar os artigos. Tente novamente.';
   }
 });
 
-function renderizarResultados(artigos) {
-  listaResultados.innerHTML = '';
+// ============================================================
+// 5. CRIAÇÃO DOS CARDS
+// ============================================================
 
-  if (artigos.length === 0) {
-    statusBusca.textContent = 'Nenhum artigo encontrado. Tente termos como "nasa", "mars" ou "rocket".';
-    return;
+// Função que monta o card de um artigo (ehFavorito = true na tela de favoritos)
+function criarCard(artigo, ehFavorito) {
+  // Cria o card (tag article) e dá a classe para o CSS estilizar
+  const card = document.createElement('article');
+  card.className = 'card-artigo';
+
+  // Cria a imagem do artigo
+  const imagem = document.createElement('img');
+  // Define o endereço da imagem
+  imagem.src = artigo.image_url;
+  // Define o texto alternativo (acessibilidade) usando o título do artigo
+  imagem.alt = artigo.title;
+
+  // Cria o texto com o nome do site da notícia
+  const fonte = document.createElement('div');
+  fonte.className = 'fonte';
+  fonte.textContent = artigo.news_site;
+
+  // Cria o título do artigo
+  const titulo = document.createElement('h3');
+  titulo.textContent = artigo.title;
+
+  // Cria o parágrafo do resumo
+  const resumo = document.createElement('p');
+  // Guarda o resumo (ou um texto padrão se não existir)
+  let textoResumo = artigo.summary || 'Sem resumo disponível.';
+  // Se o resumo for grande, corta em 110 caracteres e coloca "..."
+  if (textoResumo.length > 110) {
+    textoResumo = textoResumo.substring(0, 110) + '...';
   }
+  resumo.textContent = textoResumo;
 
-  const favoritosAtuais = obterFavoritos();
+  // Cria a área que guarda o link e o botão
+  const acoes = document.createElement('div');
+  acoes.className = 'card-acoes';
 
-  artigos.forEach(artigo => {
-    const jaSalvo = favoritosAtuais.some(fav => fav.id === artigo.id);
-    const card = document.createElement('article');
-    card.className = 'card-artigo';
+  // Cria o link para ler a matéria completa
+  const link = document.createElement('a');
+  link.className = 'link';
+  // Define para onde o link vai
+  link.href = artigo.url;
+  // Abre o link em uma nova aba
+  link.target = '_blank';
+  // Por segurança, impede a nova aba de acessar a nossa página
+  link.rel = 'noopener noreferrer';
+  link.textContent = 'Ler matéria';
 
-    card.innerHTML = `
-      <div>
-        <img src="${artigo.image_url}" alt="Imagem do artigo" onerror="this.style.display='none'">
-        <div class="fonte">${artigo.news_site}</div>
-        <h3>${artigo.title}</h3>
-        <p>${artigo.summary ? artigo.summary.substring(0, 110) + '...' : 'Sem resumo disponível.'}</p>
-      </div>
-      <div class="card-acoes">
-        <a class="link" href="${artigo.url}" target="_blank" rel="noopener noreferrer">Ler matéria</a>
-        <button type="button" class="btn-secundario btn-fav">
-          ${jaSalvo ? 'Salvo ★' : 'Favoritar ☆'}
-        </button>
-      </div>
-    `;
+  // Cria o botão do card
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = 'btn-secundario';
 
-    const btnFav = card.querySelector('.btn-fav');
-    btnFav.addEventListener('click', () => {
-      salvarFavorito({
-        id: artigo.id,
-        title: artigo.title,
-        news_site: artigo.news_site,
-        summary: artigo.summary,
-        image_url: artigo.image_url,
-        url: artigo.url
-      });
-      btnFav.textContent = 'Salvo ★';
-    });
-
-    listaResultados.appendChild(card);
-  });
-}
-
-// ---------- 4. PERSISTÊNCIA DE FAVORITOS (LOCALSTORAGE) ----------
-function obterFavoritos() {
-  const dados = localStorage.getItem(STORAGE_KEY);
-  return dados ? JSON.parse(dados) : [];
-}
-
-function atualizarContador() {
-  contadorFav.textContent = obterFavoritos().length;
-}
-
-function salvarFavorito(artigo) {
-  const favoritos = obterFavoritos();
-  if (!favoritos.some(item => item.id === artigo.id)) {
-    favoritos.push(artigo);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favoritos));
-    atualizarContador();
-  }
-}
-
-function removerFavorito(id) {
-  const atualizados = obterFavoritos().filter(item => item.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(atualizados));
-  atualizarContador();
-  renderizarFavoritos();
-}
-
-function renderizarFavoritos() {
-  const favoritos = obterFavoritos();
-  listaFavoritos.innerHTML = '';
-
-  if (favoritos.length === 0) {
-    listaFavoritos.innerHTML = '<p class="subtitulo">Você ainda não salvou nenhum artigo nos favoritos.</p>';
-    return;
-  }
-
-  favoritos.forEach(artigo => {
-    const card = document.createElement('article');
-    card.className = 'card-artigo';
-
-    card.innerHTML = `
-      <div>
-        <img src="${artigo.image_url}" alt="Imagem do artigo" onerror="this.style.display='none'">
-        <div class="fonte">${artigo.news_site}</div>
-        <h3>${artigo.title}</h3>
-        <p>${artigo.summary ? artigo.summary.substring(0, 110) + '...' : ''}</p>
-      </div>
-      <div class="card-acoes">
-        <a class="link" href="${artigo.url}" target="_blank" rel="noopener noreferrer">Ler matéria</a>
-        <button type="button" class="btn-secundario btn-remover">Remover</button>
-      </div>
-    `;
-
-    card.querySelector('.btn-remover').addEventListener('click', () => {
+  // Se o card é da tela de favoritos
+  if (ehFavorito) {
+    // O botão serve para remover
+    botao.textContent = 'Remover';
+    // Deixa o botão vermelho
+    botao.classList.add('btn-remover');
+    // Quando clicar no botão
+    botao.addEventListener('click', function () {
+      // Remove o artigo dos favoritos pelo id
       removerFavorito(artigo.id);
     });
+  } else {
+    // Se não, o botão serve para favoritar
+    // Se o artigo já estiver salvo, mostra "Salvo", senão mostra "Favoritar"
+    if (jaEhFavorito(artigo.id)) {
+      botao.textContent = 'Salvo ★';
+    } else {
+      botao.textContent = 'Favoritar ☆';
+    }
+    // Quando clicar no botão
+    botao.addEventListener('click', function () {
+      // Salva o artigo nos favoritos
+      salvarFavorito(artigo);
+      // Troca o texto do botão para "Salvo"
+      botao.textContent = 'Salvo ★';
+    });
+  }
 
-    listaFavoritos.appendChild(card);
-  });
+  // Coloca o link e o botão dentro da área de ações
+  acoes.appendChild(link);
+  acoes.appendChild(botao);
+
+  // Coloca todas as partes dentro do card, na ordem em que aparecem
+  card.appendChild(imagem);
+  card.appendChild(fonte);
+  card.appendChild(titulo);
+  card.appendChild(resumo);
+  card.appendChild(acoes);
+
+  // Devolve o card pronto
+  return card;
 }
 
-// Inicializa o contador ao abrir a página
-document.addEventListener('DOMContentLoaded', atualizarContador);
+// ============================================================
+// 6. FAVORITOS (localStorage)
+// ============================================================
+
+// Função que lê a lista de favoritos guardada no navegador
+function pegarFavoritos() {
+  // Tenta ler (se o dado estiver corrompido, cai no catch)
+  try {
+    // Pega o texto guardado no localStorage
+    const texto = localStorage.getItem(CHAVE_FAVORITOS);
+    // Se não tiver nada guardado, devolve uma lista vazia
+    if (texto === null) {
+      return [];
+    }
+    // Converte o texto para lista e devolve
+    return JSON.parse(texto);
+  } catch (erro) {
+    // Se deu erro, devolve uma lista vazia
+    return [];
+  }
+}
+
+// Função que confere se um artigo já está nos favoritos
+function jaEhFavorito(id) {
+  // Pega a lista de favoritos
+  const favoritos = pegarFavoritos();
+  // Passa por cada favorito
+  for (let i = 0; i < favoritos.length; i++) {
+    // Se o id for igual, o artigo já está salvo
+    if (favoritos[i].id === id) {
+      return true;
+    }
+  }
+  // Se não achou nenhum igual, não está salvo
+  return false;
+}
+
+// Função que atualiza o número do contador no menu
+function atualizarContador() {
+  // Mostra a quantidade de itens da lista de favoritos
+  contadorFav.textContent = pegarFavoritos().length;
+}
+
+// Função que salva um artigo nos favoritos
+function salvarFavorito(artigo) {
+  // Se o artigo já estiver salvo, não faz nada
+  if (jaEhFavorito(artigo.id)) {
+    return;
+  }
+
+  // Pega a lista atual de favoritos
+  const favoritos = pegarFavoritos();
+
+  // Guarda só os dados que vamos usar
+  const novoFavorito = {
+    id: artigo.id,
+    title: artigo.title,
+    news_site: artigo.news_site,
+    summary: artigo.summary,
+    image_url: artigo.image_url,
+    url: artigo.url
+  };
+
+  // Adiciona o novo favorito na lista
+  favoritos.push(novoFavorito);
+  // Converte a lista para texto e guarda no localStorage
+  localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos));
+  // Atualiza o contador do menu
+  atualizarContador();
+}
+
+// Função que remove um artigo dos favoritos
+function removerFavorito(id) {
+  // Pega a lista atual de favoritos
+  const favoritos = pegarFavoritos();
+  // Cria uma lista nova, que começa vazia
+  const novaLista = [];
+
+  // Passa por cada favorito
+  for (let i = 0; i < favoritos.length; i++) {
+    // Se o id for diferente do que queremos remover
+    if (favoritos[i].id !== id) {
+      // Mantém o favorito na lista nova
+      novaLista.push(favoritos[i]);
+    }
+  }
+
+  // Guarda a lista nova no localStorage
+  localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(novaLista));
+  // Atualiza o contador do menu
+  atualizarContador();
+  // Atualiza a lista na tela
+  mostrarFavoritos();
+}
+
+// Função que mostra os favoritos na tela
+function mostrarFavoritos() {
+  // Pega a lista de favoritos
+  const favoritos = pegarFavoritos();
+  // Limpa a área antes de desenhar de novo
+  listaFavoritos.innerHTML = '';
+
+  // Se não tiver nenhum favorito
+  if (favoritos.length === 0) {
+    // Cria um parágrafo com um aviso
+    const aviso = document.createElement('p');
+    aviso.className = 'subtitulo';
+    aviso.textContent = 'Você ainda não salvou nenhum artigo nos favoritos.';
+    // Coloca o aviso na tela
+    listaFavoritos.appendChild(aviso);
+    // Para a função aqui
+    return;
+  }
+
+  // Passa por cada favorito
+  for (let i = 0; i < favoritos.length; i++) {
+    // Cria o card (true = é da lista de favoritos)
+    const card = criarCard(favoritos[i], true);
+    // Coloca o card na tela
+    listaFavoritos.appendChild(card);
+  }
+}
+
+// ============================================================
+// 7. INÍCIO
+// ============================================================
+
+// Quando a página abrir, atualiza o contador do menu
+atualizarContador();
