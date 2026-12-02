@@ -109,16 +109,21 @@ formLogin.addEventListener('submit', function (evento) {
   // Pega o que foi digitado, sem espaços no começo e no fim
   const valor = inputEmail.value.trim();
 
-  // Se tiver menos de 3 caracteres
+  // 1. Se tiver menos de 3 caracteres
   if (valor.length < 3) {
     // Mostra a mensagem de erro
-    erroLogin.textContent = 'Digite um e-mail ou telefone válido (mínimo de 3 caracteres).';
+    erroLogin.textContent = 'Digite um e-mail válido (mínimo de 3 caracteres).';
     // Deixa o campo com a borda vermelha
     inputEmail.classList.add('campo-invalido');
     // Para a função aqui
     return;
   }
-
+// 2. Verifica se contém o caractere '@'
+if (!valor.includes('@')) {
+  erroLogin.textContent = 'O e-mail deve conter o símbolo "@".';
+  inputEmail.classList.add('campo-invalido');
+  return;
+}
   // Se chegou aqui, está tudo certo: limpa a mensagem de erro
   erroLogin.textContent = '';
   // Tira a borda vermelha do campo
